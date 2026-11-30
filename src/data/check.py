@@ -12,13 +12,29 @@ logger = logging.getLogger(__name__)
 
 def check_code_commune_formatting(
     connection: duckdb.DuckDBPyConnection,
+<<<<<<< HEAD
     table: str = "dvf",
+=======
+<<<<<<< HEAD
+    table: str = "dvf",
+=======
+    df: pd.DataFrame,
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
 ):
     """Check that code_commune has 5 characters and starts with the department"""
 
     query = (
         "SELECT COUNT(*) AS n_bad "
+<<<<<<< HEAD
         f"FROM {table} "
+=======
+<<<<<<< HEAD
+        f"FROM {table} "
+=======
+        "FROM df "
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
         "WHERE length(code_commune) <> 5 "
         "OR NOT starts_with(code_commune, code_departement)"
     )
@@ -35,12 +51,27 @@ def check_code_commune_formatting(
 
 def check_missing_values(
     connection: duckdb.DuckDBPyConnection,
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
     variable: str = "valeur_fonciere",
     table: str = "dvf",
 ):
     """Count the missing values of a variable"""
 
     query = f"SELECT COUNT(*) AS n_missing FROM {table} WHERE {variable} IS NULL"
+<<<<<<< HEAD
+=======
+=======
+    df: pd.DataFrame,
+    variable: str = "valeur_fonciere",
+):
+    """Count the missing values of a variable"""
+
+    query = f"SELECT COUNT(*) AS n_missing FROM df WHERE {variable} IS NULL"
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
 
     n_missing = connection.sql(query).fetchall()[0][0]
 

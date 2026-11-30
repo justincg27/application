@@ -22,7 +22,19 @@ from src.data.check import (
     check_missing_values,
     check_unseen_categories,
 )
+<<<<<<< HEAD
 from src.data.import_data import add_filosofi_carreaux, add_filosofi_communes
+=======
+<<<<<<< HEAD
+from src.data.import_data import add_filosofi_carreaux, add_filosofi_communes
+=======
+from src.data.import_data import (
+    add_filosofi_carreaux,
+    add_filosofi_communes,
+    download_missing_sources,
+)
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
 from src.models.evaluation import evaluate_with_skore, rmse_by_commune
 from src.models.model import create_pipeline
 
@@ -66,10 +78,30 @@ DEPARTEMENTS_PARIS = ["75", "92", "93", "94"]
 
 jeton_api = os.environ["JETON_API"]
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
 URL_RAW = "https://minio.lab.sspcloud.fr/lgaliana/ensae-reproductibilite/data/raw"
 URL_DVF = f"{URL_RAW}/dvf.parquet"
 URL_FILOSOFI = f"{URL_RAW}/filosofi_carreaux_200m_2021.parquet"
 DERIVED_DATA_LOCATION = Path("data/derived")
+<<<<<<< HEAD
+=======
+=======
+DATA_LOCATION = Path("data/raw")
+DERIVED_DATA_LOCATION = Path("data/derived")
+SOURCES = {
+    "dvf.parquet": (
+        "https://minio.lab.sspcloud.fr/"
+        "projet-formation/nouvelles-sources/data/geoparquet/dvf.parquet"
+    ),
+    "filosofi_carreaux_200m_2021.parquet": (
+        "https://www.data.gouv.fr/api/1/datasets/r/55432374-a91d-43d0-923d-4514dc3eb951"
+    ),
+}
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
 
 
 # ENVIRONMENT CONFIGURATION ---------------------------------------
@@ -87,6 +119,10 @@ logger.debug(f"Valeur de l'argument n_trees: {n_trees}")
 
 logger.debug(f"\n{80 * '-'}\nLecture des données\n{80 * '-'}")
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
 # Filtering in the query avoids loading the whole of France. The geometry is
 # rebuilt later from longitude and latitude.
 departements = ", ".join(f"'{dep}'" for dep in DEPARTEMENTS_PARIS)
@@ -97,22 +133,54 @@ query_definition = f"""
     WHERE code_departement IN ({departements})
 """
 con.sql(query_definition)
+<<<<<<< HEAD
+=======
+=======
+download_missing_sources(SOURCES, DATA_LOCATION)
+dvf = gpd.read_parquet(DATA_LOCATION / "dvf.parquet")
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
 
 
 # QUALITY DIAGNOSTICS ---------------------------------------
 
 logger.debug(f"\n{80 * '-'}\nValidation des données\n{80 * '-'}")
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
 column_names = con.sql("SELECT column_name FROM (DESCRIBE dvf)").to_df()["column_name"]
 
 check_code_commune_formatting(connection=con)
 
 for var in column_names:
     check_missing_values(connection=con, variable=var)
+<<<<<<< HEAD
+=======
+=======
+# DuckDB cannot read the geometry column as Pandas formatted it
+dvf_attributs = dvf.drop(columns="geometry")
+
+# dvf_attributs.columns would work too: DuckDB anticipates its wider use later
+column_names = con.sql("SELECT column_name FROM (DESCRIBE dvf_attributs)").to_df()[
+    "column_name"
+]
+
+check_code_commune_formatting(connection=con, df=dvf_attributs)
+
+for var in column_names:
+    check_missing_values(connection=con, df=dvf_attributs, variable=var)
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
 
 
 # SCOPE RESTRICTION ---------------------------------------
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
 logger.info("Restriction aux transactions de moins d'un million d'euros")
 
 dvf = con.sql("SELECT * FROM dvf WHERE valeur_fonciere < 1e6").to_df()
@@ -121,11 +189,28 @@ dvf = gpd.GeoDataFrame(
     geometry=gpd.points_from_xy(dvf["longitude"], dvf["latitude"]),
     crs="EPSG:4326",
 )
+<<<<<<< HEAD
+=======
+=======
+logger.info("Restriction aux départements de la petite couronne")
+
+dvf = dvf.loc[dvf["code_departement"].isin(DEPARTEMENTS_PARIS)]
+dvf = dvf.loc[dvf["valeur_fonciere"] < 1e6]
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
 
 
 # ADDITIONAL DATA ---------------------------------------
 
+<<<<<<< HEAD
 dvf = add_filosofi_carreaux(dvf, connection=con, url_filosofi=URL_FILOSOFI)
+=======
+<<<<<<< HEAD
+dvf = add_filosofi_carreaux(dvf, connection=con, url_filosofi=URL_FILOSOFI)
+=======
+dvf = add_filosofi_carreaux(dvf, DATA_LOCATION / "filosofi_carreaux_200m_2021.parquet")
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
 dvf = add_filosofi_communes(dvf, jeton_api)
 
 logger.debug(f"Aperçu des données enrichies:\n{dvf.head(5)}")

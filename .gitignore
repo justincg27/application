@@ -4,3 +4,7 @@ __pycache__/
 /data/
 *.parquet
 .venv/
+<<<<<<< HEAD
+=======
+.ruff_cache/
+>>>>>>> 9f91942fa7a6a039111f5c5564a5a3bc20c3fa5b
