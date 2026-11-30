@@ -3,6 +3,10 @@ Model evaluation functions
 """
 
 import logging
+<<<<<<< HEAD
+=======
+from pathlib import Path
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
 
 import matplotlib.pyplot as plt
 import pandas as pd
@@ -43,11 +47,22 @@ def evaluate_with_skore(
     y_train: pd.Series,
     X_test: pd.DataFrame,
     y_test: pd.Series,
+<<<<<<< HEAD
     chemin_graphique: str = "prediction_error.png",
+=======
+    chemin_graphique: str = "reports/figures/prediction_error.png",
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
 ) -> EstimatorReport:
     """Print skore metrics and variable importance, save the prediction error plot"""
     # Unfitted copy: skore fits the model itself and can therefore report
     # the training time.
+<<<<<<< HEAD
+=======
+
+    chemin_graphique = Path(chemin_graphique)
+    chemin_graphique.parent.mkdir(parents=True, exist_ok=True)
+
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
     report = EstimatorReport(
         clone(pipe),
         X_train=X_train,
@@ -56,16 +71,27 @@ def evaluate_with_skore(
         y_test=y_test,
     )
 
+<<<<<<< HEAD
     logger.info(report)
 
     metrics = report.metrics.summarize(data_source="both").frame()
     logger.info(f"Métriques de performance:\n{metrics}")
+=======
+    print(report)
+
+    metrics = report.metrics.summarize(data_source="both").frame()
+    print(metrics)
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
 
     report.metrics.prediction_error().plot(kind="actual_vs_predicted")
     plt.savefig(chemin_graphique, dpi=150, bbox_inches="tight")
     plt.close()
 
     importance = report.inspection.permutation_importance(data_source="test").frame()
+<<<<<<< HEAD
     logger.info(f"Importance des variables:\n{importance}")
+=======
+    print(importance)
+>>>>>>> e9352e1d955f720cca20e30bd55e9230907372e0
 
     return report
