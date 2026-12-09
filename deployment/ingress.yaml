@@ -12,9 +12,9 @@ spec:
   ingressClassName: nginx
   tls:
   - hosts:
-    - <APP_NAME>.lab.sspcloud.fr
+    - dvf-justin.lab.sspcloud.fr
   rules:
-  - host: <APP_NAME>.lab.sspcloud.fr
+  - host: dvf-justin.lab.sspcloud.fr
     http:
       paths:
       - path: /

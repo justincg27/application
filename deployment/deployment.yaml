@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: dvf
-        image: <DOCKERHUB_USERNAME>/application:latest
+        image: justincg27/application:latest
         ports:
         - containerPort: 8000
         env:

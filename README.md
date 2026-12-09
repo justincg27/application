@@ -70,7 +70,7 @@ kubectl apply -f deployment/
 ```
 
 L'API est alors accessible à l'URL indiquée dans `deployment/ingress.yaml`
-(remplacer `<APP_NAME>` et `<DOCKERHUB_USERNAME>` par les vôtres).
+(remplacer `dvf-justin` et `justincg27` par les vôtres).
 
 ## Contribuer
 
