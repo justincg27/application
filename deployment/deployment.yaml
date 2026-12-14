@@ -16,6 +16,6 @@ spec:
     spec:
       containers:
       - name: dvf
-        image: neoensai/application:latest
+        image: justincg27/application:latest
         ports:
         - containerPort: 8000
