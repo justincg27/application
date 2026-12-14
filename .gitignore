@@ -5,3 +5,4 @@ __pycache__/
 *.parquet
 .venv/
 model.skops
+.ruff_cache/
